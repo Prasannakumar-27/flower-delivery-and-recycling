@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wholesale Flower Orders</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f7f7f7;
+        color: #333;
+      }
+
+      header {
+        background-color: #ff69b4;
+        padding: 20px 20px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      nav ul {
+        list-style: none;
+        text-align: center;
+      }
+
+      nav ul li {
+        display: inline;
+        margin-right: 30px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+        transition: color 0.3s ease;
+      }
+
+      nav ul li a:hover {
+        color: #ffd700;
+      }
+
+      .hero {
+        background-color: #ffffff;
+        padding: 80px 20px;
+        text-align: center;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        margin-top: 40px;
+        border-radius: 12px;
+      }
+
+      .hero h2 {
+        font-size: 3em;
+        color: #ff69b4;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 1.3em;
+        color: #555;
+        margin-bottom: 30px;
+      }
+
+      .hero button {
+        background-color: #ff6347;
+        padding: 15px 30px;
+        color: white;
+        font-size: 1.3em;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .hero button:hover {
+        background-color: #e5533b;
+      }
+
+      .event-section {
+        background-color: #f0f0f0;
+        padding: 60px 20px;
+        text-align: center;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        margin-top: 40px;
+        border-radius: 12px;
+      }
+
+      .event-section h2 {
+        font-size: 2.8em;
+        color: #ff69b4;
+        margin-bottom: 30px;
+      }
+
+      .event-section .event-card {
+        display: inline-block;
+        width: 22%;
+        padding: 20px;
+        margin: 10px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .event-section .event-card:hover {
+        transform: scale(1.05);
+      }
+
+      .event-section .event-card img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .event-section .event-card h3 {
+        color: #ff69b4;
+        font-size: 2em;
+        margin-bottom: 20px;
+      }
+
+      .event-section .event-card p {
+        font-size: 1.2em;
+        color: #555;
+        margin-bottom: 20px;
+      }
+
+      .event-section .event-card button {
+        background-color: #ff6347;
+        padding: 10px 20px;
+        color: white;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .event-section .event-card button:hover {
+        background-color: #e5533b;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.4);
+        padding-top: 60px;
+      }
+
+      .modal-content {
+        background-color: #fff;
+        margin: 5% auto;
+        padding: 30px;
+        border: 1px solid #888;
+        width: 60%;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.5s ease;
+      }
+      /* Styling for Multi-Select */
+      .checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .checkbox-group label {
+        font-size: 1.2em;
+        color: #555;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .checkbox-group input {
+        accent-color: #ff69b4; /* Customize checkbox color */
+        width: 20px; /* Control the size of the checkbox */
+        height: 20px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal-header {
+        font-size: 2.5em;
+        color: #ff69b4;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .modal-content label {
+        display: block;
+        font-size: 1.1em;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .modal-content select,
+      .modal-content input,
+      .modal-content textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+        transition: border-color 0.3s ease;
+      }
+
+      .modal-content select:focus,
+      .modal-content input:focus,
+      .modal-content textarea:focus {
+        border-color: #ff69b4;
+      }
+
+      .modal-content button {
+        background-color: #ff6347;
+        color: white;
+        padding: 15px 30px;
+        font-size: 1.3em;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 100%;
+      }
+
+      .modal-content button:hover {
+        background-color: #e5533b;
+      }
+
+      /* Close Button */
+      .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      /* Styling for Multi-Select */
+      .multi-select {
+        display: inline-block;
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="wholesale.html">Wholesale</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h2>Wholesale Flowers for Weddings, Corporate Events & More</h2>
+      <p>
+        Order high-quality flowers in bulk for your events. Fresh, vibrant, and
+        ready to impress.
+      </p>
+      <button id="orderNowBtn">Order Now</button>
+    </section>
+
+    <!-- Event Section -->
+    <section class="event-section">
+      <h2>Perfect Flowers for Every Event</h2>
+      <div class="event-card">
+        <img
+          src="wedding.jpg"
+          alt="Wedding Flowers"
+        />
+        <h3>Weddings</h3>
+        <p>
+          Stunning floral arrangements for your dream wedding day. Customizable
+          bouquets and decor!
+        </p>
+        <button class="order-btn" data-event="wedding">Order Now</button>
+      </div>
+      <div class="event-card">
+        <img
+          src="corporateevents.jpg"
+          alt="Corporate Event Flowers"
+        />
+        <h3>Corporate Events</h3>
+        <p>
+          Elegant flower decorations for conferences, meetings, and corporate
+          celebrations.
+        </p>
+        <button class="order-btn" data-event="corporate">Order Now</button>
+      </div>
+      <div class="event-card">
+        <img
+          src="festival.jpg"
+          alt="Rituals Flowers"
+        />
+        <h3>Rituals & Festivals</h3>
+        <p>
+          Special flowers for religious rituals and festivals, ensuring
+          sacredness and beauty.
+        </p>
+        <button class="order-btn" data-event="ritual">Order Now</button>
+      </div>
+      <div class="event-card">
+        <img
+          src="parties.jpg"
+          alt="Party Flowers"
+        />
+        <h3>Parties</h3>
+        <p>
+          Bright, fun, and colorful arrangements for parties and celebrations.
+        </p>
+        <button class="order-btn" data-event="party">Order Now</button>
+      </div>
+    </section>
+
+    <!-- Modal for Wholesale Order Form -->
+    <div id="orderModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="modal-header">
+          <h3>Place Your Wholesale Order</h3>
+        </div>
+        <form action="wholesale_order.php" method="POST">
+          <label for="flower">Select Flowers (Multiple):</label>
+          <div id="flower" class="checkbox-group" required>
+            <label
+              ><input type="checkbox" name="flower[]" value="roses" />
+              Roses</label
+            ><br />
+            <label
+              ><input type="checkbox" name="flower[]" value="lilies" />
+              Lilies</label
+            ><br />
+            <label
+              ><input type="checkbox" name="flower[]" value="sunflowers" />
+              Sunflowers</label
+            ><br />
+            <label
+              ><input type="checkbox" name="flower[]" value="orchids" />
+              Orchids</label
+            ><br />
+          </div>
+
+          <label for="quantity">Quantity (in bulk):</label>
+          <input
+            type="number"
+            name="quantity"
+            id="quantity"
+            min="100"
+            required
+          />
+
+          <label for="event">Event Type:</label>
+          <select name="event" id="event" required>
+            <option value="wedding">Wedding</option>
+            <option value="corporate">Corporate Event</option>
+            <option value="festival">Festival</option>
+            <option value="ritual">Ritual</option>
+          </select>
+
+          <label for="name">Your Name:</label>
+          <input type="text" name="name" id="name" required />
+
+          <label for="email">Email:</label>
+          <input type="email" name="email" id="email" required />
+
+          <label for="address">Delivery Address:</label>
+          <textarea name="address" id="address" required></textarea>
+
+          <label for="payment">Payment Method:</label>
+          <select name="payment" id="payment" required>
+            <option value="home_delivery">Home delivery</option>
+            <option value="credit_card">Credit Card</option>
+            <option value="paypal">PayPal</option>
+            <option value="gpay">GPay</option>
+            <option value="phonepe">PhonePe</option>
+          </select>
+
+          <button type="submit">Submit Order</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Modal script
+      const orderNowBtn = document.getElementById("orderNowBtn");
+      const orderModal = document.getElementById("orderModal");
+      const closeModal = document.querySelector(".close");
+
+      // Show modal when Order Now button is clicked
+      orderNowBtn.addEventListener("click", () => {
+        orderModal.style.display = "block";
+      });
+
+      // Close the modal when close button is clicked
+      closeModal.addEventListener("click", () => {
+        orderModal.style.display = "none";
+      });
+
+      // Close the modal if the user clicks anywhere outside the modal
+      window.addEventListener("click", (event) => {
+        if (event.target === orderModal) {
+          orderModal.style.display = "none";
+        }
+      });
+
+      // Optional: Show modal when any "Order Now" button inside event section is clicked
+      const orderBtns = document.querySelectorAll(".order-btn");
+      orderBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          orderModal.style.display = "block";
+        });
+      });
+    </script>
+  </body>
+</html>

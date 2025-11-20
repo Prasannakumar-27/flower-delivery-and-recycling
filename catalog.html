@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flower Catalog</title>
+    <style>
+      /* General Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f0f0f0;
+        color: #333;
+      }
+
+      /* Header */
+      header {
+        background-color: #ff69b4;
+        padding: 20px 0;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        font-size: 3em;
+        color: white;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      nav ul {
+        list-style: none;
+        text-align: center;
+      }
+
+      nav ul li {
+        display: inline;
+        margin-right: 30px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+        transition: color 0.3s ease;
+      }
+
+      nav ul li a:hover {
+        color: #ffd700;
+      }
+
+      /* Main Section */
+      main {
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      main h2 {
+        font-size: 2.5em;
+        color: #ff6347;
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-size: 2em;
+        color: #ff6347;
+        margin-bottom: 20px;
+      }
+
+      /* Product Grid */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        padding: 0 20px;
+      }
+
+      /* Product Card */
+      .product-card {
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .product-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .product-card h3 {
+        font-size: 1.8em;
+        margin: 20px;
+        color: #333;
+      }
+
+      .product-card p {
+        font-size: 1.5em;
+        color: #ff6347;
+        margin: 10px 20px;
+      }
+
+      /* Adjust buttons container to center-align the 'Buy Now' button */
+      .product-card .buttons {
+        display: flex;
+        justify-content: center; /* Center the buttons horizontally */
+        margin: 20px 0;
+      }
+
+      .product-card .buttons a {
+        display: inline-block;
+        background-color: #ff6347;
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        font-size: 1.1em;
+        border-radius: 50px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .product-card .buttons a:hover {
+        background-color: #ff4500;
+        transform: translateY(-5px);
+      }
+      /* Add margin to section titles for space between the sections */
+      .section-title {
+        font-size: 2em;
+        color: #ff6347;
+        margin-bottom: 40px; /* Added space between sections */
+      }
+
+      /* Footer */
+      footer {
+        background-color: #ff69b4;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        font-size: 1.2em;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2.5em;
+        }
+
+        .product-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header h1 {
+          font-size: 2em;
+        }
+
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .product-card .buttons a {
+          padding: 8px 18px;
+          font-size: 1em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="wholesale.html">Wholesale</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+      <!-- Fresh Flowers Section -->
+      <h2 class="section-title">Fresh Flowers</h2>
+      <div class="product-grid">
+        <!-- Product Card Example -->
+        <div class="product-card">
+          <img src="jasmine.jpg" alt="Fresh Rose" />
+          <h3>Jasmine</h3>
+          <p>₹10</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="whiterose.jpg" alt="Fresh Tulip" />
+          <h3>Roses</h3>
+          <p>₹12</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="glorylilly.jpg" alt="Fresh Sunflower" />
+          <h3>Glory Lilly</h3>
+          <p>₹8</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="sunflower.jpg" alt="Fresh Lily" />
+          <h3>Sunflower</h3>
+          <p>₹15</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="hibiscus.jpg" alt="Fresh Orchid" />
+          <h3>Hibiscus</h3>
+          <p>₹18</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dried Flowers Section -->
+      <h2 class="section-title">Dried Flowers</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="driedlavendar.jpg" alt="Dried Lavender" />
+          <h3>Dried Lavender</h3>
+          <p>₹15</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="driedroses.jpg" alt="Dried Roses" />
+          <h3>Dried Roses</h3>
+          <p>₹20</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="driedjasmine.jpg" alt="Dried Baby Breath" />
+          <h3>Dried Jasmine</h3>
+          <p>₹10</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="driedhibiscus.jpg" alt="Dried Pampas Grass" />
+          <h3>Dried Hibiscus</h3>
+          <p>₹22</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="driedmarigold.jpg" alt="Dried Cedar" />
+          <h3>Dried Marigold</h3>
+          <p>₹12</p>
+          <div class="buttons">
+            <a href="order.html">Buy Now</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 blossom at your door step. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

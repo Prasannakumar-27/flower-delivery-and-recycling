@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Marketplace</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fafafa;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: #FF69B4;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            display: inline;
+            margin-right: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+
+        /* Register Button Styling */
+        nav .register-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background-color: #FFD700;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        nav .register-btn:hover {
+            background-color: #FF6347;
+        }
+
+        /* Hero Section */
+        main {
+            text-align: center;
+            padding: 80px 20px;
+            background: url('flower5.jpg') no-repeat center center;
+            background-size: cover;
+            color: white;
+            border-bottom: 5px solid #FF69B4;
+        }
+
+        main h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        main p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            color: whitesmoke;
+        }
+
+        main a {
+            background-color: #FF6347;
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        main a:hover {
+            background-color: #FF4500;
+        }
+
+        /* Featured Section */
+        .featured {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 60px 20px;
+        }
+
+        .featured .card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            margin: 15px;
+            transition: transform 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .featured .card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Square Image Container */
+        .featured .card img {
+            width: 100%;
+            height: 250px; /* Make it square */
+            object-fit: cover; /* Ensures the image covers the area without distortion */
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .featured .card h3 {
+            font-size: 1.5em;
+            margin: 15px 0;
+        }
+
+        .featured .card p {
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+
+        .featured .card a {
+            display: inline-block;
+            background-color: #FF69B4;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #FF69B4;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="order.html">Order</a></li>
+                <li><a href="wholesale.html">Wholesale</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+            <a href="register.html" class="register-btn">Register</a> <!-- Register Button -->
+        </nav>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+        <h1>Blossom at your doorstep</h1>
+        <p>Discover a stunning range of fresh and dried flowers for every occasion!</p>
+        <a href="catalog.html">Browse Catalog</a>
+    </main>
+
+    <!-- Featured Flowers Section -->
+    <section class="featured">
+        <div class="card">
+            <img src="flower1.jpg" alt="Fresh Roses">
+            <h3>Fresh Roses</h3>
+            <p>Beautiful red roses for your loved ones.</p>
+            <a href="catalog.html">Buy Now</a>
+        </div>
+        <div class="card">
+            <img src="lilies.jpg" alt="Dried Lilies">
+            <h3>Dried Lilies</h3>
+            <p>Preserved lilies for everlasting beauty.</p>
+            <a href="catalog.html">Buy Now</a>
+        </div>
+        <div class="card">
+            <img src="tulips.jpg" alt="Tulips">
+            <h3>Elegant Tulips</h3>
+            <p>Perfect for spring celebrations.</p>
+            <a href="catalog.html">Buy Now</a>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 Blossom at Your Doorstep. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

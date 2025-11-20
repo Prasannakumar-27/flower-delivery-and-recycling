@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Flower Marketplace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* Header */
+        /* Header Styling */
+        header {
+            background-color: #FF69B4;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline;
+            margin-right: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+
+        /* Main Section */
+        main {
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        main h2 {
+            font-size: 2.5em;
+            color: #FF6347;
+            margin-bottom: 20px;
+        }
+
+        main p {
+            font-size: 1.3em;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .image-section img {
+            width: 350px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .team-member {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .team-member h3 {
+            font-size: 2em;
+            color: #FF6347;
+            margin-bottom: 20px;
+        }
+
+        .team-member img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            margin-bottom: 15px;
+            border: 5px solid #FF69B4;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #FF69B4;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2em;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            main {
+                padding: 20px;
+            }
+
+            .image-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .image-section img {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="order.html">Order</a></li>
+                <li><a href="wholesale.html">Wholesale</a></li>
+                <li><a href="about.html">About Us</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+        <h2>Our Passion for Flowers</h2>
+        <p>At Flower Marketplace, we believe that flowers are not just a gift, but an experience. We are passionate about providing fresh, beautiful flowers and carefully curated dried blooms to brighten your day or add elegance to any occasion. From the first scent of jasmine to the vibrant petals of a sunflower, we offer a diverse range of floral choices for every taste.</p>
+
+        <p>Our team is dedicated to sourcing the best flowers, ensuring each petal is perfectly fresh or beautifully preserved. Whether you're looking to send a thoughtful bouquet to a loved one or decorate your home with nature’s beauty, we are here to bring you the best selection and top-tier service.</p>
+
+        <div class="image-section">
+            <img src="roses.jpg" alt="Beautiful Flower Bouquet">
+            <img src="driedhibiscus.jpg" alt="Dried Flowers">
+        </div>
+
+        <h2>Meet Our Team</h2>
+        <div class="team-member">
+            <img src="charles.jpg" alt="Team Member">
+            <h3>Charles</h3>
+            <p>Founder & Floral Expert</p>
+        </div>
+
+        <p>With over 5 years in the flower industry, charles's love for nature and flowers has inspired the creation of Flower Marketplace. Her commitment to sustainability and quality has shaped the values and success of the business. Under her leadership, we have built a strong reputation for delivering beautiful arrangements that exceed our customers' expectations.</p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 blossom at your door step. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

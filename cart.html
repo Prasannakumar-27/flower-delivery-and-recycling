@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <style>
+        /* Cart Page Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .cart-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item h3 {
+            color: #FF6347;
+        }
+
+        .cart-item p {
+            color: #FF6347;
+            font-size: 1.2em;
+        }
+
+        .cart-item .remove {
+            color: red;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #FF69B4;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Your Cart</h2>
+
+    <div id="cart-items"></div>
+
+    <footer>
+        <p>&copy; 2025 Flower Marketplace. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Function to display cart items
+        window.onload = function() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartContainer = document.getElementById('cart-items');
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+            } else {
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.classList.add('cart-item');
+                    cartItem.innerHTML = `
+                        <h3>${item.name}</h3>
+                        <p>$${item.price}</p>
+                        <span class="remove" onclick="removeFromCart('${item.name}')">Remove</span>
+                    `;
+                    cartContainer.appendChild(cartItem);
+                });
+            }
+        };
+
+        // Function to remove item from cart
+        function removeFromCart(itemName) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.name !== itemName);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            window.location.reload(); // Refresh to show updated cart
+        }
+    </script>
+
+</body>
+</html>
